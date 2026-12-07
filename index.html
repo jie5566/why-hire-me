@@ -427,6 +427,9 @@ html.case-open { overflow: hidden; }
 .case-films iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 8px; background: #10251b; }
 .case-films figcaption { margin-top: 8px; color: var(--soft); }
 .case-films-note { margin: 10px 0 0; color: var(--soft); }
+.case-video { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.case-video video { display: block; width: 100%; max-width: 340px; aspect-ratio: 9 / 16; border-radius: 8px; background: #DCE3E7; }
+.case-video figcaption { color: var(--soft); text-transform: none; letter-spacing: 0; font-size: 12px; text-align: center; }
 @media (max-width: 640px) { .case-films { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; } }
 .case-links { display: flex; gap: 20px; flex-wrap: wrap; margin: 0; }
 .case-links a, .case-end a { color: var(--acc); font-weight: 500; text-decoration: none; }
@@ -1098,6 +1101,7 @@ var CASES = {
       '<b>Gave it a calm, real-time world.</b> A torn-paper scene rebuilt live from layers: the seasons change as you move through the years, and today\'s scene shows the actual weather where you are, from SMHI\'s open data.',
       '<b>Ended with something to keep.</b> "My Paw Promise" collects what looks promising, what is worth thinking about and what to prepare, plus a promise in your own words and a list of questions to bring to Hundstallet.'
     ],
+    video: ['films/paw-promise/seasons.mp4', 'films/paw-promise/poster.jpg', 'Paw Promise film: a person and a dog stand on torn-paper hills as the seasons change around them, then sit together as the dog sleeps. It ends on the tagline Love starts today. A promise lasts a lifetime, in Swedish and English.', 'Film · Seasons · 33 s · Swedish and English'],
     figs: [
       ['assets/pp-scenes.jpg', 'Three torn-paper scenes: a person with coffee and a dog looking out of a window at the hills, the two walking a winding path, and the two asleep together under a moonlit window', 'Illustration system · an ordinary day with a dog, morning to night']
     ],
@@ -1339,6 +1343,7 @@ var TOOLS_UL = '<ul class="tl"><li><span class="mono tl-k">Mood</span><b>Midjour
     if (c.html) h += c.html;
     if (c.tools) h += '<figure class="case-tools">' + TOOLS_UL + '<figcaption class="mono">Right tool, right job · what each tool is best at</figcaption></figure>';
     if (c.deck) h += '<figure class="case-deck"><div class="deck-box"><iframe src="' + c.deck[0] + '" title="' + c.deck[1].replace(/"/g, '&quot;') + '" loading="lazy"></iframe></div><figcaption class="mono"><span>' + c.deck[2] + '</span><a href="' + c.deck[0] + '" target="_blank" rel="noopener">Open full screen ↗</a></figcaption></figure>';
+    if (c.video) h += '<figure class="case-video"><video src="' + c.video[0] + '" poster="' + c.video[1] + '" controls playsinline preload="none" aria-label="' + c.video[2].replace(/"/g, '&quot;') + '"></video><figcaption class="mono">' + c.video[3] + '</figcaption></figure>';
     if (c.figs) h += c.figs.map(function (q) { return '<figure class="case-fig"><img src="' + q[0] + '" alt="' + q[1].replace(/"/g, '&quot;') + '" loading="lazy"><figcaption class="mono">' + q[2] + '</figcaption></figure>'; }).join('');
     if (c.pair) h += '<figure class="case-pair' + (c.pairNatural ? ' natural' : '') + '">' + c.pair.map(function (q) { return '<div><img src="' + q[0] + '" alt="' + q[1].replace(/"/g, '&quot;') + '" loading="lazy"><figcaption class="mono">' + q[2] + '</figcaption></div>'; }).join('') + '</figure>';
     if (c.films) h += '<figure class="case-films">' + c.films.map(function (q) { return '<div><iframe src="' + q[0] + '" title="' + q[1].replace(/"/g, '&quot;') + '" loading="lazy" allow="autoplay"></iframe><figcaption class="mono">' + q[2] + '</figcaption></div>'; }).join('') + '</figure>';
@@ -1371,6 +1376,7 @@ var TOOLS_UL = '<ul class="tl"><li><span class="mono tl-k">Mood</span><b>Midjour
     if (!open) return;
     open = null; box.classList.remove('on'); document.documentElement.classList.remove('case-open');
     body.querySelectorAll('iframe').forEach(function (f) { try { f.contentWindow.postMessage({ pg: 'pause' }, '*'); } catch (e) {} });
+    body.querySelectorAll('video').forEach(function (v) { try { v.pause(); } catch (e) {} });
     setTimeout(function () { if (!open) { box.hidden = true; body.innerHTML = ''; } }, 300);
     if (toHash !== undefined) { try { history.replaceState(null, '', toHash || location.pathname + location.search); } catch (e) {} }
     if (lastFocus && lastFocus.focus) lastFocus.focus();
