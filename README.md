@@ -10,4 +10,13 @@ A single-page portfolio: plain HTML, CSS and JavaScript, no build step. All imag
 Every push to `main` deploys automatically.
 
 ## Case studies
-Each case opens in an in-page reader and has its own link, e.g. `/#pocket-gem`, `/#coop`, `/#transparent-ai`.
+Each case opens in an in-page reader (`/#coop`) and also has its own real page (`/work/coop/`) that search engines can index.
+
+## Search (SEO)
+After editing a case study in `index.html`, or when the site moves to another domain, run:
+
+```
+node scripts/build-pages.mjs
+```
+
+It rebuilds `work/<case>/index.html`, `sitemap.xml`, `robots.txt` and the SEO block at the top of `index.html` (title, description, share image, structured data). The domain is set once at the top of the script (`SITE`).
