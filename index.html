@@ -536,6 +536,13 @@ html.case-open { overflow: hidden; }
           <p>As a mother of two, I turned "where should we go this weekend?" into a live, bilingual web app in 4 days, with community moderation and a full launch kit.</p>
           <span class="more">Case study →</span>
         </a>
+        <a class="card rv" href="#paw-promise">
+          <div class="media"><img src="assets/paw-promise.jpg" alt="Paw Promise artwork in torn paper: a person in a mustard hoodie walks a brown and white dog along a winding path through green and yellow hills" loading="lazy"></div>
+          <span class="tag mono">Side project · Dogathon 2026</span>
+          <h3>Paw Promise: meet your future with a dog, before you adopt</h3>
+          <p>A reflection tool where "future you" talks you through life with a rescue dog, five and ten years ahead. It never judges, and "not now" counts as a good answer.</p>
+          <span class="more">Case study →</span>
+        </a>
         <div class="learn rv">
           <span class="tag mono learn-tag"><i class="live" aria-hidden="true"></i>Learning now · AI product management</span>
           <ul>
@@ -674,6 +681,7 @@ html.case-open { overflow: hidden; }
           <li><b>1st place</b><span>Build for Impact: Labor Rights Data Hackathon, Data &amp; AI Stockholm × Lovable. Then a talk to the Lovable community on Discord about how I did it</span></li>
           <li><b>Guest lecture</b><span>"AI as a Creative Work Partner", Jönköping University, September: context before prompting, critique before iteration, own the decision</span></li>
           <li><b>Launched Pocket Gem</b><span>A bilingual web app for parents, from first design to live in 4 days</span></li>
+          <li><b>Dogathon Stockholm</b><span>Demoed Paw Promise live, a reflection tool for people thinking about adopting a rescue dog</span></li>
         </ul>
       </div>
       <dl class="facts rv">
@@ -1074,6 +1082,34 @@ html.case-open { overflow: hidden; }
 <script>
 /* ---------------- case studies (TALR) ---------------- */
 var CASES = {
+  'paw-promise': {
+    kicker: 'Side project · Dogathon Stockholm · Dec 2026',
+    title: 'Paw Promise: meet your future with a dog, before you adopt',
+    lead: 'A bilingual reflection tool for people in Sweden who are thinking about adopting a rescue dog. "Future you" talks you through life with the dog five and ten years ahead, so the promise is made with open eyes. I designed and built it alone and demoed it live at Dogathon Stockholm.',
+    meta: [['Role', 'Product, conversation design, UX/UI, AI-built with Claude'], ['Team', 'Solo'], ['Time', 'Nov–Dec 2026'], ['Stack', 'React, TypeScript, Vercel, Gemini']],
+    img: [['assets/paw-promise.jpg', 'Paw Promise artwork in torn paper: a person in a mustard hoodie walks a brown and white dog along a winding path through green and yellow hills']],
+    task: 'Dogs get adopted with love and then returned when life changes: a new job, a move, a vet bill nobody planned for. Adoption forms ask questions, but they don\'t make people feel what the next ten years with a dog are really like. The goal: fewer returned dogs and adoptions that last, by helping people picture that future before they commit.',
+    action: [
+      '<b>Decided what it must not be.</b> Not a quiz, a personality test or a matching app. The product never approves, rejects, scores or ranks anyone. It reflects, and "not now" is treated as a responsible outcome, not a failure. Every screen and line of copy was checked against that rule.',
+      '<b>Designed the conversation, not just the screens.</b> In Memory Echo, "future you" takes you from today to 2031, to 2036, and back to today. You start by saying, in your own words, why you want a dog. Those words come back to you later, next to a rainy Monday, a tight month or a dog growing old. One question at a time, no guilt and no praise loops. "I don\'t know" is a fine answer, and a vague answer gets one gentle follow-up.',
+      '<b>Kept fact and imagination apart.</b> Every future event is labelled as imagined. Every fact has a source: Hundstallet\'s surveys of about 1,000 dog owners, Jordbruksverket\'s rules and SKK\'s breed pages. Real dogs from Hundstallet are never invented: if their profile doesn\'t say something, the app says "not documented, ask Hundstallet".',
+      '<b>Let people answer the way they want.</b> Speak, write or tap. Future you can read lines aloud in Swedish or English, and spoken answers are understood in either language. The AI (Gemini) is optional, asks for consent, and falls back to a scripted conversation if anything fails, so the live demo could never break.',
+      '<b>Made privacy the default.</b> No account and nothing stored on a server. Answers live in the browser tab and disappear on "Start over".',
+      '<b>Gave it a calm, real-time world.</b> A torn-paper scene rebuilt live from layers: the seasons change as you move through the years, and today\'s scene shows the actual weather where you are, from SMHI\'s open data.',
+      '<b>Ended with something to keep.</b> "My Paw Promise" collects what looks promising, what is worth thinking about and what to prepare, plus a promise in your own words and a list of questions to bring to Hundstallet.'
+    ],
+    figs: [
+      ['assets/pp-scenes.jpg', 'Three torn-paper scenes: a person with coffee and a dog looking out of a window at the hills, the two walking a winding path, and the two asleep together under a moonlit window', 'Illustration system · an ordinary day with a dog, morning to night']
+    ],
+    learning: 'When a product touches a big life decision, tone is the product. Holding one rule, "reflect, never judge", made hundreds of small copy and flow decisions easy. And an AI conversation only earns trust when it is honest about what is imagined, what is a fact, and where that fact comes from.',
+    result: [
+      '<b>Demoed live at Dogathon Stockholm</b> in December, as a working product, not a prototype.',
+      'Many visitors came up to me afterwards to say how much they liked it.',
+      'Shipped from feedback after the demo: different breeds need very different energy, company and care, so breed needs from SKK now appear in the conversation, on the dog pages and in the AI\'s context.',
+      'Live on the web in Swedish and English, working on phones, tablets and laptops.'
+    ],
+    links: [['Open the live app', 'https://paw-promise-omega.vercel.app']]
+  },
   'pocket-gem': {
     kicker: 'Side project · Nov 2026',
     title: 'Pocket Gem: a map of little places, shared by parents',
